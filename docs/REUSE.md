@@ -13,7 +13,7 @@
 
 `app.json` は、この画面のために項目名を縮めた版。ほかの道具では使わない（予告なく形を変える）。
 
-正式版に固定するときは、Gitのタグ `v1.0.0` の `data/` を写す。更新するときは、新しい版のタグから写し直し、`CHANGELOG_DICTIONARY.md` で変更を確かめる。
+v1.0.0 に固定するときは、コミット [`d62fc78`](https://github.com/nyuriwossan/creative-occupation-atlas/tree/d62fc7813e202e8d4867bee808e3edc62d494f84/data) の `data/` を写す。更新するときは、`meta.json` の版を確かめて写し直し、`CHANGELOG_DICTIONARY.md` で変更を確かめる。
 
 ## 守ってほしいこと
 - 参照はIDで行う。職業ID（`oc00001`）とファミリーID（`doctor`）は変えない・使い回さない・消さない。
