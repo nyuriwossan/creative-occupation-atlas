@@ -21,6 +21,7 @@ def occ(o):
     r=dict(i=o['id'],n=o['name'],y=o['reading'],t=types.index(o['type']),r=RL.index(o['reality']),k=CK.index(o['check']),m=[gi[g] for g in o['genres']['main']],f=[gi[g] for g in o['genres']['fit']],b=[fi[x] for x in o['families']])
     for a,b in(('en','e'),('aliases','a'),('desc','d'),('era','z'),('skills','s'),('places','p'),('org','o'),('position','w'),('story','u'),('checkedName','kn')):
         if o.get(b if False else a):r[b]=o[a]
+    if o.get('descRef'):r['sr']=[o['descRef']['title'],o['descRef']['url']]
     if o['culture']:r['c']=CU.index(o['culture'])
     if ay(o['aliases']):r['h']=ay(o['aliases'])
     if o['related']:r['l']=[oi[x] for x in o['related']]

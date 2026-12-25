@@ -1,0 +1,14 @@
+# 説明の内容を確かめた資料。職業名|資料|URL（v1.0.0、2026-12-25に参照）。職業全体の照合ではないので、確認状況（check）は変えていない
+海事代理士|国土交通省「海事代理士になるには」|https://www.mlit.go.jp/about/file000049.html
+准看護師|保健師助産師看護師法 第6条（厚生労働省）|https://www.mhlw.go.jp/web/t_doc?dataId=80078000
+ナースプラクティショナー|厚生労働科学研究 分担研究報告書（国立保健医療科学院）|https://mhlw-grants.niph.go.jp/system/files/2019/191011/201901016A_upload/201901016A0008.pdf
+調停委員|裁判所「調停委員」|https://www.courts.go.jp/saiban/zinbutu/tyoteiin/index.html
+裁判員|政府広報オンライン（裁判員制度）|https://www.gov-online.go.jp/article/202011/entry-8618.html
+国税調査官|国税庁 採用案内（税務署での仕事）|https://www.nta.go.jp/about/recruitment/jimukei/saiyo2024/pdf/005.pdf
+特捜検事|法務省「独自事件の捜査」|https://www.moj.go.jp/keiji1/kenji_m03
+医薬情報担当者|労働政策研究・研修機構 資料シリーズ193（省令の定義を引用）|https://www.jil.go.jp/institute/siryo/2017/documents/193_09.pdf
+生徒指導主事|茨城県教育研修センター（学校教育法施行規則 第70条を引用）|https://www.center.ibk.ed.jp/wysiwyg/file/download/1/756
+ボイラー技士|厚生労働省 東京労働局（免許の一覧）|https://jsite.mhlw.go.jp/tokyo-roudoukyoku/hourei_seido_tetsuzuki/anzen_eisei/ae-menkyo/kouhuyouken.html
+書生（日本）|コトバンク「書生」|https://kotobank.jp/word/書生
+女給|コトバンク「カフェ」|https://kotobank.jp/word/カフェ
+鉱山師|コトバンク「山師」|https://kotobank.jp/word/山師

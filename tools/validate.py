@@ -17,6 +17,8 @@ t('関連なのに派生にも入っている',[(f['name'],by[r]['name']) for f 
 t('架空なのに現代・歴史に出る',[o['name'] for o in O if o['reality']=='fiction' and {'modern','hist'}&set(o['genres']['main']+o['genres']['fit'])]);t('架空なのに確認済み表示',[o['name'] for o in O if o['reality']=='fiction' and o['check']!='fiction'])
 t('調査記録の行方不明',list(range(L['records']-len(L['merged'])-len(L['excluded']))))
 gone={x['name'] for x in json.load(open(R+'/source/raw/surveys.json')) if False}
+t('説明の参照先の不備',[o['name'] for o in O if 'descRef' in o and not(o['desc'] and o['descRef']['title'] and o['descRef']['url'].startswith('https://'))])
+t('同じ説明の使い回し',[k for k,v in C.Counter(o['desc'] for o in O if o['desc']).items() if v>1])
 t('説明が長すぎる(90字超)',[(o['name'],len(o['desc'])) for o in O if len(o['desc'])>90])
 MUST={'医師':'医師 勤務医 開業医 町医者 軍医 宮廷医 外科医 船医 巡回医 闇医者 王宮侍医 宇宙船船医','教師':'小学校教師 中学校教師 大学教授 家庭教師 宮廷教師 魔法学校教師','商人':'行商人 貿易商 穀物商 武器商人 魔道具商','獣医師':'動物園獣医師 馬専門獣医師 魔獣医','執事':'宮廷執事 家令 専属執事'}
 fn={f['name']:f for f in F};t('指示書の例が出ない',[(k,n) for k,v in MUST.items() for n in v.split() if n not in {by[m]['name'] for m in fn[k]['members']}])

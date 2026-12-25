@@ -2,7 +2,7 @@
 import json,re,os,sys,collections as C,hashlib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from parse import parse,ROOT
-VERSION='0.1.1';SCHEMA=1
+VERSION='1.0.0';SCHEMA=1
 CATS=[l.split('|') for l in '''med|医療・保健|病気やけがを診て、治し、防ぐ仕事
 welfare|福祉・介護・保育|暮らしと育ちを支える仕事
 edu|教育・学術|教え、調べ、知を伝える仕事
@@ -60,6 +60,7 @@ for r in RAW:by[r['name']].append(r)
 HIST=set(' '.join(rd('historical.txt')).split())
 DET={(a:=l.split('|'))[0]:a[1:] for l in rd('details.txt')}
 READ=dict(l.split(' ',1) for l in rd('readings.txt'))
+REF={(a:=l.split('|'))[0]:a[1:] for l in rd('desc_refs.txt')}  # 説明の内容を確かめた資料
 OFF=set(' '.join(rd('official.txt')).split())
 GOV={(a:=l.split())[0]:a[1].split(',') for l in rd('genre_override.txt')}
 EXC=dict(l.split('|',1) for l in rd('excluded.txt'))
@@ -142,6 +143,7 @@ for f in fams:
         srcs=sorted({r['src'] for r in recs})
         o['check']='official-name' if hit else 'fiction' if reality=='fiction' else 'survey' if srcs else 'editorial'
         if hit:o['checkedName']=hit[0]
+        if n in REF:o['descRef']=dict(title=REF[n][0],url=REF[n][1])
         o['from']=[[r['src'],r['id']] for r in recs] or [['atlas','supplement']]
         o['_cls']=c;o['_fam']=f;occ[n]=o
         want={'現代実在':'modern','歴史的実在':'historical','神話・伝承':'myth','架空':'fiction'}
@@ -154,6 +156,7 @@ for k,v in ALSO.items():
         if not t:errs.append(('also未解決',k,n));continue
         if k not in occ[t]['families']:occ[t]['families'].append(k)
 nx=max([int(v[2:]) for v in IDS.values()],default=0)
+errs+=[('参照先だけあって職業がない',n) for n in REF if n not in occ]+[('説明だけあって職業がない',n) for n in DET if n not in occ]
 for n in occ:
     if n not in IDS:nx+=1;IDS[n]=f'oc{nx:05d}'
     occ[n]['id']=IDS[n]

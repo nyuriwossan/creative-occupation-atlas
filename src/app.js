@@ -81,9 +81,9 @@ ${P.length < S.n && S.drawn.length === P.length ? `<p class="note">この条件�
     const rel = (o.l || []).map((x) => ['o', x]).concat(o.b.flatMap((b) => D.fam[b].l)).filter((x, k, a) => !(x[0] === 'o' && x[1] === i) && a.findIndex((y) => y[0] === x[0] && y[1] === x[1]) === k).slice(0, 8);
     const src = o.k === 0 ? `「${esc(o.kn)}」の名称を、日本標準職業分類（総務省）で確認。仕事内容は原典と照合していません。` : o.k === 1 ? '調査資料にある職業。原典とは照合していません。' : o.k === 2 ? '編集時に補った職業。原典とは照合していません。' : '創作用に考えられた職業です。';
     return `${dh('職業の説明')}<div class="db"><div class="yo">${esc(o.y)}${o.e ? '　' + esc(o.e) : ''}</div><p class="nm big">${esc(o.n)}</p><div class="tg" style="margin-top:10px">${tagR(o)}${tagK(o)}<span class="k">${esc(D.types[o.t])}</span></div>
-<p class="lead">${o.d ? esc(o.d) : '説明はまだありません。'}</p><div class="pair" style="margin:16px 0 0"><button type="button" class="btn" data-a="copy1" data-i="${i}">職業名をコピー</button><button type="button" class="btn" data-a="copy1d" data-i="${i}">説明つきでコピー</button></div>
+<p class="lead">${o.d ? esc(o.d) : 'この職業には説明を付けていません。'}</p><div class="pair" style="margin:16px 0 0"><button type="button" class="btn" data-a="copy1" data-i="${i}">職業名をコピー</button><button type="button" class="btn" data-a="copy1d" data-i="${i}">説明つきでコピー</button></div>
 <button type="button" class="btn wide" style="margin-top:8px" data-a="fav" data-i="${i}" data-t="1" aria-pressed="${isF(i)}">${isF(i) ? 'お気に入りから外す' : 'お気に入りに登録'}</button>
-<dl>${d('実在性', C.REAL[o.r])}${d('本来の舞台', G(o.m))}${d('置ける世界', G(o.f))}${d('時代・地域', o.z)}${d('文化圏', CUL[o.c || 0])}${d('技能・知識', o.s)}${d('活動場所', o.p)}${d('所属', o.o)}${d('立場', o.w)}${d('別名', o.a)}${d('物語での使い方', o.u)}<div><dt>確認の状況</dt><dd>${src}</dd></div></dl>
+<dl>${d('実在性', C.REAL[o.r])}${d('本来の舞台', G(o.m))}${d('置ける世界', G(o.f))}${d('時代・地域', o.z)}${d('文化圏', CUL[o.c || 0])}${d('技能・知識', o.s)}${d('活動場所', o.p)}${d('所属', o.o)}${d('立場', o.w)}${d('別名', o.a)}${d('物語での使い方', o.u)}<div><dt>確認の状況</dt><dd>${src}${o.sr ? `説明の参考：<a href="${esc(o.sr[1])}" target="_blank" rel="noopener">${esc(o.sr[0])}</a>` : ''}</dd></div></dl>
 <h3>派生元の基本職業</h3><div class="chips">${o.b.map((b) => `<button type="button" class="c" data-a="base" data-v="${b}">${esc(D.fam[b].n)}</button>`).join('')}</div>
 ${rel.length ? `<h3>関連する職業</h3><div class="chips">${rel.map(([t, x]) => t === 'o' ? `<button type="button" class="c" data-a="open" data-i="${x}">${esc(D.occ[x].n)}</button>` : `<button type="button" class="c" data-a="base" data-v="${x}">${esc(D.fam[x].n)}の仲間</button>`).join('')}</div>` : ''}</div>`;
   }
@@ -102,7 +102,10 @@ ${rel.length ? `<h3>関連する職業</h3><div class="chips">${rel.map(([t, x])
 <h3>原典の確認</h3><dl><div><dt><span class="k ok"><span class="ck" aria-hidden="true"></span>名称確認済み</span></dt><dd>公的な分類に同じ名称がある（${c[0]}件）。仕事内容まで確かめた印ではありません。</dd></div><div><dt><span class="k no">原典未確認</span></dt><dd>原典と照合していない（${(c[1] + c[2]).toLocaleString()}件）。史実や現在の制度を調べる資料には使わないでください。</dd></div></dl>
 <h3>世界の見かた</h3><p>「ならではの職業」は、その世界が本来の舞台になる職業。「置ける職業」は、名前も仕事もそのまま使えそうな職業です。どちらも創作向けの判断で、史実の主張ではありません。</p>
 <h3>ガチャ</h3><p>条件に合う職業を、すべて同じ確率で、重複なしに引きます。引き直すときは、候補が足りるかぎり直前の結果を外します。</p>
-<h3>出典</h3><p>名称の確認：<a href="https://www.soumu.go.jp/toukei_toukatsu/index/seido/shokgyou/kou_h21.htm" target="_blank" rel="noopener">日本標準職業分類（総務省）</a>の分類項目名をもとに作成。職業名と説明は、AIによる調査資料を編集・補完したものです。</p><p class="note">辞書 v${esc(D.v)}・検証版。基本職業${D.fam.length}、職業${D.occ.length.toLocaleString()}件。</p></div>`;
+<h3>出典</h3><p>名称の確認：<a href="https://www.soumu.go.jp/toukei_toukatsu/index/seido/shokgyou/kou_h21.htm" target="_blank" rel="noopener">日本標準職業分類（総務省）</a>の分類項目名をもとに、本辞典が加工して作成。職業名と説明は、AIによる調査資料を編集・補完したものです。説明を付けていない職業もあります。</p>
+<h3>利用条件</h3><p>見つけた職業名と説明は、自分の創作に自由に使えます。有償・無償を問わず、クレジットもいりません。プログラムの再公開や、辞書データの再配布・組み込みは、事前に相談してください。<br><a href="https://github.com/nyuriwossan/creative-occupation-atlas/blob/main/LICENSE.md" target="_blank" rel="noopener">プログラムの条件と免責</a>／<a href="https://github.com/nyuriwossan/creative-occupation-atlas/blob/main/data/LICENSE.md" target="_blank" rel="noopener">辞書の条件</a></p>
+<h3>ご注意</h3><p>創作のための辞典で、内容の正しさは保証しません。過去の身分や、今では不適切とされうる立場も、資料として収録しています。架空の職業名が既存の作品と重なるかどうかは確認していません。</p><p>お気に入りは、この端末のブラウザに保存します。ホーム画面のアイコンから開くと、別に保存されることがあります。</p>
+<p class="note">辞書 v${esc(D.v)}。基本職業${D.fam.length}、職業${D.occ.length.toLocaleString()}件。</p></div>`;
   }
   function show() {
     const el = $('#dlg'); if (!dlg) { if (el.open) el.close(); el.innerHTML = ''; return; }

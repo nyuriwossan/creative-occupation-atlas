@@ -1,4 +1,4 @@
-# データ形式（辞書 v0.1.1・形式の版 1）
+# データ形式（辞書 v1.0.0・形式の版 1）
 
 配布データは `data/`、原稿は `source/`。原稿を直して `python3 tools/build.py` で作り直し、`python3 tools/validate.py` で検査する。
 
@@ -16,7 +16,8 @@
 | culture | | japan / china / west / other |
 | families | ○ | 派生元の職業ファミリー（複数可）。先頭が主な所属 |
 | categories | ○ | 大分類（所属ファミリーから自動で決まる） |
-| desc / descBy | | 仕事内容／誰の文か（survey:調査元、editorial:統合時の補完） |
+| desc / descBy | | 仕事内容／誰の文か（survey:調査元、editorial:統合時の補完）。空文字は「説明を付けていない」の意味 |
+| descRef | | 説明の内容を確かめた資料（title, url）。職業全体の照合ではないので、check は上げない |
 | era, skills, places, org, position, story | | 任意。定型文だったものは採用していない |
 | related | | 関連職業のID。派生とは別 |
 | check | ○ | official-name 公的分類で名称を確認／survey 調査結果のみ／editorial 補完・原典未確認／fiction 架空 |

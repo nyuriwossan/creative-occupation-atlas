@@ -77,3 +77,4 @@ dl{margin:18px 0 0;border-top:1px solid var(--line)}dl div{display:grid;grid-tem
 @media(max-width:359px){.dock .btn{font-size:15px;padding:4px}.pair .btn{font-size:14px;padding:6px}.sw b{font-size:15px}.cover h1{font-size:18px}.cover p{display:none}.acts button{padding:0 7px}.num button{width:40px}}
 @media(min-width:640px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.grid.two{grid-template-columns:repeat(3,minmax(0,1fr))}dialog{margin:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a{color:#5D4029;text-underline-offset:3px}
