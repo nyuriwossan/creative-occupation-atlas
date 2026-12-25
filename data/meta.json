@@ -1,0 +1,19 @@
+{
+ "name": "創作職業辞典 — Creative Occupation Atlas",
+ "version": "0.1.1",
+ "schemaVersion": 1,
+ "families": 233,
+ "occupations": 3925,
+ "reality": {
+  "modern": 1841,
+  "historical": 659,
+  "myth": 31,
+  "fiction": 1394
+ },
+ "check": {
+  "official-name": 66,
+  "survey": 1559,
+  "editorial": 906,
+  "fiction": 1394
+ }
+}

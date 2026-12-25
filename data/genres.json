@@ -1,0 +1,62 @@
+[
+ {
+  "id": "modern",
+  "name": "現代"
+ },
+ {
+  "id": "hist",
+  "name": "歴史"
+ },
+ {
+  "id": "wafu",
+  "name": "和風"
+ },
+ {
+  "id": "chuka",
+  "name": "中華風"
+ },
+ {
+  "id": "fantasy",
+  "name": "ファンタジー"
+ },
+ {
+  "id": "wafu_f",
+  "name": "和風ファンタジー"
+ },
+ {
+  "id": "chuka_f",
+  "name": "中華風ファンタジー"
+ },
+ {
+  "id": "darkfantasy",
+  "name": "ダークファンタジー"
+ },
+ {
+  "id": "urban",
+  "name": "現代異能・伝奇"
+ },
+ {
+  "id": "myth",
+  "name": "神話・伝承"
+ },
+ {
+  "id": "sf",
+  "name": "SF・宇宙"
+ },
+ {
+  "id": "near",
+  "name": "近未来"
+ },
+ {
+  "id": "steam",
+  "name": "スチームパンク"
+ },
+ {
+  "id": "cyber",
+  "name": "サイバーパンク"
+ },
+ {
+  "id": "wastes",
+  "name": "ポストアポカリプス"
+ }
+]

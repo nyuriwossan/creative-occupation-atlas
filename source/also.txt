@@ -1,0 +1,75 @@
+# ファミリーID: 別ファミリーで定義した職業のうち、ここでも派生として扱うもの
+doctor: 宇宙医学飛行士
+soldier: 軍医 衛生兵 従軍看護師 従軍料理人 従軍司祭 軍馬の獣医 近衛騎士 竜騎士 魔法騎士 国境守備兵 傭兵
+commander: 艦長
+vet: ドラゴン歯科医
+paramedic: 災害派遣医療チーム員
+rescuer: 消防救助隊員 災害派遣医療チーム員 救急隊員
+police: 公安捜査官 麻薬取締官 憲兵
+jailer: 牢番
+bodyguard: 近衛騎士 護衛騎士 要人警護官 戦うメイド
+merchant: 古物商 薬売り 商会長 薬種商 売薬人 魔法書店の主人 奴隷商人
+shopkeeper: 薬局店主 カフェの店主 居酒屋の亭主 古物商 パン職人 酒場の主人 ラーメン店主
+clerk: カフェ店員 魔法薬局店員 ドラッグストア店員
+farmer: 農奴
+hunter: 変異生物ハンター 魔物狩人
+blacksmith: 刀鍛冶 甲冑師 蒸気義肢鍛冶 妖刀鍛冶 鉄砲鍛冶 銃職人
+armorer: 武具鍛冶 魔剣鍛冶 魔法武器鍛冶
+craftsman: 時計職人 ガラス職人 陶工 革職人 靴職人 家具職人 宝飾職人 染色職人 織物職人 刀鍛冶 畳職人 瓦職人 傘職人 印章職人 からくり職人 仏師
+sculptor: 仏師 木彫り職人
+magictool: 杖職人 ルーン刻印師 自動人形技師 魔法楽器調律師 からくり職人
+inventor: からくり職人 自動人形技師
+sailor: 船長 漁船船長 飛空艇船長 船医
+captain: 海賊船長 漁船船長
+pirate: 私掠船船長 船長
+pilot: 戦闘機パイロット 宇宙飛行士 ロボット操縦兵
+driver: 救急車運転担当 消防車運転手
+scientist: AI研究者 考古学者 天文学者 発明家
+scholar: 考古学者 天文学者 大学教授 錬金術師 陰陽師
+engineer: ロボット技術者 土木技師 発明家 システムエンジニア AIエンジニア 鉱山技師
+programmer: ゲームプログラマー AIエンジニア
+writer: 詩人 ゲームシナリオライター 漫画原作者 絵本作家 作詞家
+painter: イラストレーター 水墨画家 漫画家
+musician: 歌手 吟遊詩人 琵琶法師 三味線弾き
+actor: 歌舞伎役者 能楽師 狂言師 声優 京劇役者
+comedian: 落語家 講談師 曲芸師 道化師
+dancer: 神楽師 芸妓 アイドル
+journalist: ルポライター 報道写真家 戦場カメラマン
+athlete: 力士 ボクサー プロレスラー 柔道家 剣道家 総合格闘家
+fighter: 柔道家 空手家 拳法家
+martialartist: 剣豪
+teacher: 大学教授 剣術師範 弓術師範 コーチ 養護教諭 ダンス講師
+student: 魔法学院の生徒 科挙受験生 丁稚 魔法使いの弟子 騎士見習い 執事見習い 看護学生 大学院生 士官候補生 錬金術師見習い 画家の弟子 アイドル練習生
+mage: 魔女 召喚師 付与術師 宮廷錬金術師 魔法剣士 魔法兵 魔法研究者 治癒術師 結界師 陰陽師 死霊術師
+exorcist: 祓魔神官 退魔僧 封印の守り手
+fortuneteller: 占星術師 陰陽師 宮廷占星術師
+monk: 僧兵 修験者
+clergy: 修道騎士 聖騎士
+butler: バトラー（ホテル）
+maid: 女中 王妃付きの侍女 女官
+attendant: 侍女 メイド
+official: 書記官 徴税官 外交官 国司 代官 郡代 税務職員 入国審査官 税関職員 奉行
+politician: 町長 宰相
+minister: 家老 大臣
+retainer: 執事 用人 武士 側近
+king: 大名 族長
+noble: 領主 辺境の領主 女領主
+adventurer: 魔物狩人 宝探し人 冒険商人
+hero: 聖騎士
+outcast: 抜け忍 浪人 没落貴族 破戒僧 追放された王子
+assassin: 忍者
+spy: 隠密 くノ一 内通者
+underworld: 殺し屋 密造酒業者 闇商人 闇医者 闇金業者 博徒 情報屋
+guide: 遺跡の案内人
+waiter: 宿屋の看板娘 メイド喫茶店員 執事喫茶店員 茶屋の看板娘
+bartender: カフェの店主
+trainer: 鷹匠
+zookeeper: ドラゴン飼育員 グリフォン厩務員 幻獣牧場主
+ninja: 御庭番
+samurai: 人斬り 用人 剣術師範
+witch: 薬師 魔女の産婆
+shaman: 雨乞い師
+templepriest: 斎王 デルフォイの神託巫女
+rancher: カウボーイ
+coastguard: 潜水士
+reaper: 閻魔
