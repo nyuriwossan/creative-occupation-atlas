@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>公開先の自己検査 — 創作職業辞典</title><link rel="stylesheet" href="../styles/app.css">
+<style>main{padding-bottom:0}.ng{color:#9B2C1F;font-weight:700}iframe{width:100%;max-width:390px;height:560px;border:1px solid var(--line);display:block;margin-top:16px}dl div{grid-template-columns:120px minmax(0,1fr)}</style></head>
+<body><main class="w"><h2>公開先の自己検査</h2><p class="note">いま開いている端末とブラウザで、公開中の辞典を確かめるページ。お気に入りには触りません。</p>
+<p id="sum" role="status"><b>検査中…</b></p><dl id="out"></dl><button type="button" class="btn wide" id="cp" style="margin-top:16px">結果をコピー</button><iframe id="f" title="検査中の画面"></iframe></main>
+<script>
+(async () => {
+  const $ = (s) => document.querySelector(s), log = []; let ng = 0;
+  const put = (k, v, ok) => { if (ok === false) ng++; const m = ok === undefined ? '' : ok ? '合格：' : '不合格：'; log.push(k + '｜' + m + v); const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = k; b.textContent = m + v; if (ok === false) b.className = 'ng'; d.append(a, b); $('#out').append(d); };
+  const wait = (f, ms = 20000) => new Promise((r, j) => { const t = performance.now(), g = () => { let x; try { x = f(); } catch (e) { x = null; } if (x) r(x); else if (performance.now() - t > ms) j(new Error('時間切れ')); else setTimeout(g, 10); }; g(); });
+  $('#cp').onclick = () => navigator.clipboard.writeText(log.join('\n')).then(() => { $('#cp').textContent = 'コピーしました'; }, () => { $('#cp').textContent = 'コピーできませんでした'; });
+  try {
+    // 1. 参照切れと通信（保存済みの控えを使わず、毎回取り直す）
+    const html = await (await fetch('../index.html', { cache: 'reload' })).text(), refs = [...new DOMParser().parseFromString(html, 'text/html').querySelectorAll('link[href]:not([rel=icon]),script[src]')].map((e) => e.getAttribute('href') || e.getAttribute('src'));
+    performance.clearResourceTimings(); const t0 = performance.now();
+    const got = await Promise.all(refs.map(async (u) => { const r = await fetch('../' + u, { cache: 'reload' }); return [u, r.status, await r.text()]; })), net = performance.now() - t0;
+    put('参照切れ', refs.length + '件を確認', refs.length === 4 && got.every((x) => x[1] === 200));
+    await new Promise((r) => setTimeout(r, 50)); const kb = performance.getEntriesByType('resource').filter((e) => refs.some((u) => e.name.endsWith(u))).reduce((s, e) => s + (e.transferSize || 0), 0) / 1024;
+    put('通信（毎回取り直し）', (net / 1000).toFixed(2) + '秒' + (kb ? '・' + Math.round(kb) + 'KB' : ''));
+    // 2. 辞書：画面用と元の辞書が同じ版・同じIDか、件数と区分が合うか
+    const A = JSON.parse(got.find((x) => x[0].includes('app.json'))[2]), J = async (n) => (await fetch('../data/' + n + '.json')).json(), [M, O] = await Promise.all([J('meta'), J('occupations')]), L = Array.isArray(O) ? O : O.occupations, ids = new Set(A.occ.map((o) => o.i));
+    put('職業の件数', A.occ.length.toLocaleString() + '件・基本職業' + A.fam.length, A.occ.length === M.occupations && A.fam.length === M.families);
+    put('固有ID', '重複なし・元の辞書と一致', ids.size === A.occ.length && L.length === ids.size && L.every((o, i) => o.id === A.occ[i].i));
+    put('版', 'v' + A.v, A.v === M.version);
+    const n = (k, v) => A.occ.filter((o) => o[k] === v).length, c = [0, 1, 2, 3].map((v) => n('k', v)), r = [0, 1, 2, 3].map((v) => n('r', v));
+    put('検証状況', '名称確認済み' + c[0] + '／原典未確認' + (c[1] + c[2]) + '／架空' + c[3], ['official-name', 'survey', 'editorial', 'fiction'].every((k, i) => M.check[k] === c[i]) && ['modern', 'historical', 'myth', 'fiction'].every((k, i) => M.reality[k] === r[i]));
+    // 3. 実際の画面を動かす
+    const f = $('#f'), errs = [], t1 = performance.now(); f.src = '../index.html';
+    const w = await wait(() => f.contentWindow && f.contentWindow.location.href !== 'about:blank' && f.contentWindow); w.addEventListener('error', (e) => errs.push(e.message || '読み込み失敗'), true); w.addEventListener('unhandledrejection', (e) => errs.push(String(e.reason))); const ce = w.console.error; w.console.error = (...a) => { errs.push(a.join(' ')); ce.apply(w.console, a); };
+    const q = (s) => w.document.querySelector(s), btn = (t) => [...w.document.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith(t)); await wait(() => q('#main .grid'));
+    put('画面が使えるまで', ((performance.now() - t1) / 1000).toFixed(2) + '秒（2回目以降の目安）');
+    const wide = []; const fit = (k) => { if (w.document.documentElement.scrollWidth > w.innerWidth) wide.push(k); };
+    fit('1'); btn('医師').click(); await wait(() => /どんな世界/.test(q('#main h2').textContent)); fit('2'); btn('ファンタジー').click(); await wait(() => btn('ガチャを引く')); fit('3'); btn('ガチャを引く').click(); const cards = await wait(() => { const x = w.document.querySelectorAll('#main .card'); return x.length && x; }); fit('4');
+    put('3ステップとガチャ', '医師→ファンタジー→' + cards.length + '件', cards.length === 3);
+    q('header [data-a=search]').click(); const s = await wait(() => q('#sq')); const top = async (t) => { s.value = t; s.dispatchEvent(new w.Event('input', { bubbles: true })); await new Promise((r) => setTimeout(r, 350)); return q('dialog .list .row b').textContent; };
+    const a1 = await top('いしゃ'), a2 = await top('おまわりさん'); fit('5'); put('検索', 'いしゃ→' + a1 + '、おまわりさん→' + a2, a1 === '医師' && a2 === '警察官');
+    put('横はみ出し', wide.length ? '画面' + wide.join('・') : 'なし（幅' + w.innerWidth + 'px）', !wide.length); put('画面のエラー', errs.length ? errs.join(' / ') : 'なし', !errs.length);
+  } catch (e) { put('検査の中断', e.message, false); }
+  // 4. 端末への保存。前回の検査日時が残っていれば、開き直しても消えないと分かる
+  try { const K = 'coa.check', b = localStorage.getItem(K); localStorage.setItem(K, new Date().toLocaleString('ja-JP')); put('端末への保存', b ? '前回（' + b + '）の記録が残っている' : '書き込めた。開き直すと、残っているかを確かめられる', true); } catch (e) { put('端末への保存', '使えない設定', false); }
+  put('端末', navigator.userAgent + '／幅' + innerWidth + 'px'); $('#sum').innerHTML = ng ? '<b class="ng">不合格 ' + ng + '件</b>' : '<b>すべて合格</b>'; document.title = (ng ? '不合格' : '合格') + ' — 自己検査';
+})();
+</script></body></html>

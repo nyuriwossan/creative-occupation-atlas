@@ -31,6 +31,7 @@ python3 tools/build_app.py      # data/ → data/app.json
 python3 tools/validate.py       # 辞書の検査
 python3 tools/check_ids.py      # 前の版とIDを比べる
 node --test tests/core.test.cjs # 検索・絞り込み・抽選の試験
+# 公開後は tests/check.html を開くと、その端末での読み込み・ID・版・操作をまとめて確かめられる
 python3 tests/e2e.py            # 画面の操作試験（playwright が必要）
 ```
 
