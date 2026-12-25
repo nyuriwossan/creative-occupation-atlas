@@ -39,8 +39,18 @@
   }
   function searchOcc(D, t) {
     const ws = words(t); if (!ws.length) return []; const out = [];
+    // 「医者」「おまわりさん」のように、基本職業の別名とぴったり合うことばは、その派生も拾う
+    const fx = ws.map((w) => new Set(D.fam.filter((f) => rank([f.kN, f.kY, ...f.kA], w) === 0).map((f) => f.ix)));
     for (const o of D.occ) {
-      let s = 0; for (const w of ws) { let k = rank([o.kN, o.kY, ...o.kA, o.kE], w); if (k > 2) k = o.kF.includes(w) ? 3 : o.kD.includes(w) ? 4 : 9; s = Math.max(s, k); if (s > 8) break; }
+      let s = 0;
+      for (let j = 0; j < ws.length; j++) {
+        const w = ws[j], hit = o.b.filter((b) => fx[j].has(b)); let k = rank([o.kN, o.kY, ...o.kA, o.kE], w);
+        if (hit.some((b) => D.fam[b].kN === o.kN)) k = 0; // 基本職業そのもの
+        else if (k === 2 && /[^ぁ-ゖー]/.test(w) && o.kN.includes(w)) k = 1.4; // 名前に含む（かなだけの一致は偶然が多いので除く）
+        else if (hit.length) k = Math.min(k, k === 2 ? 1.5 : 1.6);
+        else if (k > 2) k = o.kF.includes(w) ? 3 : o.kD.includes(w) ? 4 : 9;
+        s = Math.max(s, k); if (s > 8) break;
+      }
       if (s < 9) out.push([s, o.kN.length, o.ix]);
     }
     return out.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map((x) => x[2]);

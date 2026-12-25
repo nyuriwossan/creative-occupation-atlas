@@ -99,7 +99,7 @@ ${rel.length ? `<h3>関連する職業</h3><div class="chips">${rel.map(([t, x])
   function guide() {
     const c = [0, 0, 0, 0]; D.occ.forEach((o) => c[o.k]++); const s = (r, t) => `<div><dt><span class="t r${r}">${RN[r]}</span></dt><dd>${t}</dd></div>`;
     return `${dh('この辞典の見かたと出典')}<div class="db"><h3 style="margin-top:0">実在するか</h3><dl style="margin-top:0">${s(0, '今も営まれている仕事や立場')}${s(1, '過去にあった仕事や立場')}${s(2, '神話や伝承に登場する役')}${s(3, '創作用に考えられた職業')}</dl>
-<h3>原典の確認</h3><dl><div><dt><span class="k ok"><span class="ck" aria-hidden="true"></span>名称確認済み</span></dt><dd>公的な分類に同じ名称がある（${c[0]}件）。仕事内容まで確かめた印ではありません。</dd></div><div><dt><span class="k no">原典未確認</span></dt><dd>原典と照合していない（${c[1] + c[2]}件）。史実や現在の制度を調べる資料には使わないでください。</dd></div></dl>
+<h3>原典の確認</h3><dl><div><dt><span class="k ok"><span class="ck" aria-hidden="true"></span>名称確認済み</span></dt><dd>公的な分類に同じ名称がある（${c[0]}件）。仕事内容まで確かめた印ではありません。</dd></div><div><dt><span class="k no">原典未確認</span></dt><dd>原典と照合していない（${(c[1] + c[2]).toLocaleString()}件）。史実や現在の制度を調べる資料には使わないでください。</dd></div></dl>
 <h3>世界の見かた</h3><p>「ならではの職業」は、その世界が本来の舞台になる職業。「置ける職業」は、名前も仕事もそのまま使えそうな職業です。どちらも創作向けの判断で、史実の主張ではありません。</p>
 <h3>ガチャ</h3><p>条件に合う職業を、すべて同じ確率で、重複なしに引きます。引き直すときは、候補が足りるかぎり直前の結果を外します。</p>
 <h3>出典</h3><p>名称の確認：<a href="https://www.soumu.go.jp/toukei_toukatsu/index/seido/shokgyou/kou_h21.htm" target="_blank" rel="noopener">日本標準職業分類（総務省）</a>の分類項目名をもとに作成。職業名と説明は、AIによる調査資料を編集・補完したものです。</p><p class="note">辞書 v${esc(D.v)}・検証版。基本職業${D.fam.length}、職業${D.occ.length.toLocaleString()}件。</p></div>`;

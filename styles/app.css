@@ -71,7 +71,7 @@ dialog{width:100%;max-width:720px;max-height:92vh;max-height:92dvh;margin:auto a
 dialog::backdrop{background:rgba(30,20,14,.6)}dialog.full{height:92vh;height:92dvh}
 .dh{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--page);border-bottom:1px solid var(--line)}.dh h2{margin:0;font-size:19px}.dh .btn{min-height:44px;flex:none}
 .db{padding:16px 16px calc(24px + env(safe-area-inset-bottom))}.db .big{font-size:30px;margin:0;line-height:1.35;overflow-wrap:anywhere}
-dl{margin:18px 0 0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}dt{color:var(--soft);font-size:14px}dd{margin:0;overflow-wrap:anywhere}
+dl{margin:18px 0 0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}dt{color:var(--soft);font-size:14px}dd{margin:0;overflow-wrap:anywhere}
 .lead{font-size:16.5px;line-height:1.85;margin:16px 0 0}
 #toast{position:fixed;z-index:20;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--cover);color:var(--page);border:1px solid var(--gold);padding:10px 18px;border-radius:3px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .15s;width:max-content;max-width:90vw}#toast.on{opacity:1}
 @media(max-width:359px){.dock .btn{font-size:15px;padding:4px}.pair .btn{font-size:14px;padding:6px}.sw b{font-size:15px}.cover h1{font-size:18px}.cover p{display:none}.acts button{padding:0 7px}.num button{width:40px}}

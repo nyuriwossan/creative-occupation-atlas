@@ -21,6 +21,10 @@ test('検索：よみ・別名・カタカナ・複数のことば', () => {
   assert(C.searchFam(D, 'いしゃ').slice(0, 3).map((i) => D.fam[i].n).includes('医師')); assert(C.searchFam(D, 'おまわりさん').map((i) => D.fam[i].n).includes('警察官')); assert.equal(D.fam[C.searchFam(D, 'ナース')[0]].n, '看護師'); assert.equal(D.fam[C.searchFam(D, '先生')[0]].n, '教師'); assert.equal(D.fam[C.searchFam(D, 'きし')[0]].n, '騎士');
   assert.equal(nm(C.searchOcc(D, 'ぐんい'))[0], '軍医'); assert.equal(nm(C.searchOcc(D, '装蹄師'))[0], '蹄鉄師'); assert(nm(C.searchOcc(D, '宇宙 医')).includes('宇宙船船医')); assert.deepEqual(C.searchOcc(D, '　 '), []); assert.deepEqual(C.searchOcc(D, 'ぬるぽがっ'), []);
 });
+test('全職業の検索でも、基本職業の別名・よみで、その職業が先頭に出る', () => {
+  for (const [q, n] of [['いしゃ', '医師'], ['医者', '医師'], ['ナース', '看護師'], ['おまわりさん', '警察官'], ['先生', '教師']]) assert(nm(C.searchOcc(D, q)).slice(0, 5).includes(n), q + '→' + nm(C.searchOcc(D, q)).slice(0, 5));
+  assert.equal(nm(C.searchOcc(D, '騎士'))[0], '騎士'); assert(nm(C.searchOcc(D, '宇宙 医者')).includes('宇宙船船医')); assert.deepEqual(C.searchOcc(D, 'zzz'), []);
+});
 test('指示書の例：医師の派生と、医療事務員の扱い', () => {
   const m = nm(D.fam[fam('医師')].m); for (const x of '医師 勤務医 開業医 町医者 軍医 宮廷医 外科医 船医 巡回医 闇医者 王宮侍医 宇宙船船医'.split(' ')) assert(m.includes(x), x); assert(!m.includes('医療事務員')); assert(nm(D.fam[fam('軍人')].m).includes('軍医'));
 });
